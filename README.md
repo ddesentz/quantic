@@ -34,3 +34,25 @@ pnpm run dev
   - Add UI ability to load previous resumes
     - Candiate resume history could get expensive in storage so this may not be ideal.
 - Add upload Position from file AI capability
+
+# Screenshots
+
+## Home Page
+
+<img src="https://i.imgur.com/9q2anhV.png" width="100%" alt="Project logo" />
+
+## Create Position
+
+<img src="https://i.imgur.com/MKyohte.png" width="100%" alt="Project logo" />
+
+## New Candidate
+
+<img src="https://i.imgur.com/z88Rg7t.png" width="100%" alt="Project logo" />
+
+## Position Page
+
+<img src="https://i.imgur.com/EVrNCFF.png" width="100%" alt="Project logo" />
+
+## Candidate Page
+
+<img src="https://i.imgur.com/vj80CCj.png" width="100%" alt="Project logo" />
