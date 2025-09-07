@@ -1,69 +1,36 @@
-# React + TypeScript + Vite
+<img src="./src/assets/GovStarTextLogo.svg" width="100%" alt="Project logo" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<br/><br/><br/>
+GovStar Matching is a front application built with React, Typescript, Shadcn, Tailwindcss, & Vite to mock an complete user workflow that allows users to input a resume of many formats and generate a GovStar flavored resume that can be iterated/tweaked by addition _AI_ APIs. The response from these mocked APIs provide a match score as well as a breakdown of qualifications for technical, non-technically, and domain level experience. The APIs would also return a detailed summary explaining the highlighted work experience and accomplishments of the candidate. Finally the response would have a list of skills defined by the user or defined by the job description. Each skill has four fields: name, experience (how many years the candidate has with this skill), desired (how many years of expereince the job posting is looking for), and value, which would be a weighted score to show how much value this candidate would bring to the table with that skillset relative to the job.
 
-Currently, two official plugins are available:
+This was designed in mind for a HR/C-Suite level user to have a workflow that allows them to navigate across different positions and candiates for each position easily. There are some base level meterics at the project level to give the user a sense of how well they are matching for that particular role.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Installation
 
-## Expanding the ESLint configuration
+To run GovStar Matching locally you'll need to run the React UI by first installing the dependencies with
+[pnpm](https://pnpm.io/installation).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Running Dev UI
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd govstar
+pnpm install
+pnpm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+[Vite Dev UI](http://localhost:3000/)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Assumptions & Future Work
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- First and foremost, the AI API service needs to exist
+- Migrate the PDF creation to the API so we don't have to rely on canvas painting
+- Add a DB to store to save Positions and update the id to be true uuids (was kept incremental for testing/reloading purposes)
+- Virtualized List/Grid the home page in preparation for a long list of Positions
+  - The nav bar will also need to virtualzied/summarized with a long list of postings. Summarizing may be more useful if we add a timestamp to
+    candidate creations/updates so that we can sort by recentcy to just show the X most recent candidates in the sidebar dropdowns. Likewise this could be based off their match score and the sidebar would show the top X candidates
+- Fix the fuzzyFilter for deeply nested objects. It does not seem to get proper hits unless you're searching for the first few words in the json field (about, responsibilites, requirements)
+- Add more features to the AI Chat
+  - Actually call the API to return an update resume JSON each message
+  - Add UI ability to load previous resumes
+    - Candiate resume history could get expensive in storage so this may not be ideal.
+- Add upload Position from file AI capability
