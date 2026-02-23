@@ -1,4 +1,5 @@
 import type { ReadonlySignal, Signal } from "@preact/signals-react";
+import { format } from "d3-format";
 
 /* ------------ JSON-like type utilities ------------ */
 
@@ -17,28 +18,32 @@ export type Jsonify<T> =
   T extends AnySignal<infer U>
     ? Jsonify<U>
     : // primitives
-    T extends string | number | boolean | null
-    ? T
-    : T extends undefined
-    ? never
-    : // common non-JSON types -> strings
-    T extends bigint
-    ? string
-    : T extends Date
-    ? string
-    : T extends RegExp
-    ? string
-    : // arrays, sets, maps
-    T extends Array<infer U>
-    ? Jsonify<U>[]
-    : T extends Set<infer U>
-    ? Jsonify<U>[]
-    : T extends Map<infer K, infer V>
-    ? [Jsonify<K>, Jsonify<V>][]
-    : // objects: drop undefined properties (like JSON.stringify)
-    T extends object
-    ? { [K in keyof T as undefined extends T[K] ? never : K]: Jsonify<T[K]> }
-    : never;
+      T extends string | number | boolean | null
+      ? T
+      : T extends undefined
+        ? never
+        : // common non-JSON types -> strings
+          T extends bigint
+          ? string
+          : T extends Date
+            ? string
+            : T extends RegExp
+              ? string
+              : // arrays, sets, maps
+                T extends Array<infer U>
+                ? Jsonify<U>[]
+                : T extends Set<infer U>
+                  ? Jsonify<U>[]
+                  : T extends Map<infer K, infer V>
+                    ? [Jsonify<K>, Jsonify<V>][]
+                    : // objects: drop undefined properties (like JSON.stringify)
+                      T extends object
+                      ? {
+                          [K in keyof T as undefined extends T[K]
+                            ? never
+                            : K]: Jsonify<T[K]>;
+                        }
+                      : never;
 
 /* ------------ Runtime: unwrap to JSON-like data ------------ */
 
@@ -95,3 +100,5 @@ export function unwrapSignalsDeep<T>(input: T): Jsonify<T> {
 
   return visit(input) as Jsonify<T>;
 }
+
+export const formatValue = format(".3~");

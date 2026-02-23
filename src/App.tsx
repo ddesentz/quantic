@@ -2,12 +2,11 @@ import { AppSidebar } from "@/components/Navigation/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Routes, Route, BrowserRouter, Outlet } from "react-router-dom";
 import { NavHeader } from "./components/Navigation/nav-header";
-import { CreatePosition } from "./components/Positions/CreatePosition";
-import { Position } from "./components/Positions/Position";
-import { Positions } from "./components/Positions/Positions";
-import { Candidate } from "./components/Candidate/Candidate";
 import { TooltipProvider } from "./components/ui/tooltip";
-import { CreateCandidate } from "./components/Candidate/CreateCandidate";
+import { Signals } from "./components/Signals/Signals";
+import { Signal } from "./components/Signals/Signal/Signal";
+import { CreateSignal } from "./components/Signals/CreateSignal";
+import { Dashboard } from "./components/Dashboard/Dashboard";
 
 function Layout() {
   return (
@@ -36,11 +35,10 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<Positions />} />
-          <Route path="new-position" element={<CreatePosition />} />
-          <Route path="new-candidate" element={<CreateCandidate />} />
-          <Route path=":positionId" element={<Position />} />
-          <Route path=":positionId/:candidateId" element={<Candidate />} />
+          <Route index element={<Dashboard />} />
+          <Route path="signals" element={<Signals />} />
+          <Route path="signals/:signalId" element={<Signal />} />
+          <Route path="new-signal" element={<CreateSignal />} />
         </Route>
       </Routes>
     </BrowserRouter>

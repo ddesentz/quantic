@@ -1,58 +1,128 @@
-<img src="./src/assets/GovStarTextLogo.svg" width="100%" alt="Project logo" />
+<img src="./src/assets/WalleyeLogoFull.svg" width="100%" alt="Project logo" />
 
 <br/><br/><br/>
-GovStar Matching is a front application built with React, Typescript, Shadcn, Tailwindcss, & Vite to mock an complete user workflow that allows users to input a resume of many formats and generate a GovStar flavored resume that can be iterated/tweaked by addition _AI_ APIs. The response from these mocked APIs provide a match score as well as a breakdown of qualifications for technical, non-technically, and domain level experience. The APIs would also return a detailed summary explaining the highlighted work experience and accomplishments of the candidate. Finally the response would have a list of skills defined by the user or defined by the job description. Each skill has four fields: name, experience (how many years the candidate has with this skill), desired (how many years of expereince the job posting is looking for), and value, which would be a weighted score to show how much value this candidate would bring to the table with that skillset relative to the job.
 
-This was designed in mind for a HR/C-Suite level user to have a workflow that allows them to navigate across different positions and candiates for each position easily. There are some base level meterics at the project level to give the user a sense of how well they are matching for that particular role.
+## Quantic
+
+A <i>Secure SIgnal Reasearch & Managment Platform</i> for Quantitative Teams.
 
 ## Installation
 
-To run GovStar Matching locally you'll need to run the React UI by first installing the dependencies with
+To run Quantic locally you'll need to run the React UI by first installing the dependencies with
 [pnpm](https://pnpm.io/installation).
 
-## Running Dev UI
-
 ```bash
-cd govstar
+cd quantic
 pnpm install
 pnpm run dev
 ```
 
-[Vite Dev UI](http://localhost:3000/)
+Access the applicaiton http://localhost:3000/
 
-## Assumptions & Future Work
+## Overview
 
-- First and foremost, the AI API service needs to exist
-- Migrate the PDF creation to the API so we don't have to rely on canvas painting
-- Add a DB to store to save Positions and update the id to be true uuids (was kept incremental for testing/reloading purposes)
-- Virtualized List/Grid the home page in preparation for a long list of Positions
-  - The nav bar will also need to virtualzied/summarized with a long list of postings. Summarizing may be more useful if we add a timestamp to
-    candidate creations/updates so that we can sort by recentcy to just show the X most recent candidates in the sidebar dropdowns. Likewise this could be based off their match score and the sidebar would show the top X candidates
-- Fix the fuzzyFilter for deeply nested objects. It does not seem to get proper hits unless you're searching for the first few words in the json field (about, responsibilites, requirements)
-- Add more features to the AI Chat
-  - Actually call the API to return an update resume JSON each message
-  - Add UI ability to load previous resumes
-    - Candiate resume history could get expensive in storage so this may not be ideal.
-- Add upload Position from file AI capability
+Quantic is a secure, team-based application designed to help quantitative researchers create, iterate on, manage, and govern trading signals.
 
-# Screenshots
+The platform provides:
 
-## Home Page
+- Structured signal creation workflows
+- Versioned transformation pipelines
+- Dataset visualization and governance
+- Role-based permissions and access control
 
-<img src="https://i.imgur.com/9q2anhV.png" width="100%" alt="Project logo" />
+The application is designed to support the full lifecycle of a signal, from hypothesis to production, while maintaining strong data security and data governance.
 
-## Create Position
+## User Questions
 
-<img src="https://i.imgur.com/MKyohte.png" width="100%" alt="Project logo" />
+> <h2> Q: What is a "signal" to you?</h2>
+> <b>Purpose: </b> The purpose of starting off with a softball is not to understand what a signal actually is, rather its to understand the terminology they use to help build a mental model of the way they see the problem space.  Any user you ask this question to would be considered an expert with regards to signals, but every single one of these users would answer this question in their own way.  What is also important is to note all the sub topics speak on when describing their general workflows with signals.   
+> <br>
+> <b>Assumptions: A signal is more than just a number, it is a story.  A signal is meaningless if you are unable to understand where it came from and why it is producing the value it is. Datasets, Transformations, and other signals are what make a signal.  Using the cooking analogy, a dataset is the raw ingrediants, while the transformations is the mixing and baking, where a signal is the finished cake.</b>
 
-## New Candidate
+> <h2> Q: What type of data transformations do you do on datasets? Are they done sequentially or concurrenlty?</h2>
+> <b>Assumptions:</b> User feedback lead to defining the core transformations for our system being Rolling z-score, Volatitlity scaling, and Rolling STD
 
-<img src="https://i.imgur.com/z88Rg7t.png" width="100%" alt="Project logo" />
+> <h2> Q: When would you combine two or more signals together?</h2>
+> <b>Assumptions:</b> A single Signal is weak predictor.  But many weak predictors come together to build a strong one.  Understand both the input and output of a signal is imperative to users.  A signals journey can start independently, meaning when users are stringing together multiple signals, each "input signal" only has an output, meaning that when you use a signal within a signal, you do not need to manage the inner signals inputs, that is already handled by itself.
 
-## Position Page
+> <h2> Q: What parts of the signal lifecyle need independent access control? This would include a breakdown of signal, transformation, and dataset managment. </h2>
+> <b>Assumptions:</b> Signal managament is much more complex than the others because a signals include Datasets and Transfromations, but the reverse can not be said.
 
-<img src="https://i.imgur.com/EVrNCFF.png" width="100%" alt="Project logo" />
+> <h2> Q: How important is Version Control to you and walk me through an example of when you would use it</h2>
+> <b>Assumptions:</b>  Version Control becomes increasingly more important as team grows.  Each version of signal can have a unique author.
 
-## Candidate Page
+## User Workflows
 
-<img src="https://i.imgur.com/vj80CCj.png" width="100%" alt="Project logo" />
+> Researcher creates Signal A (Draft, team-only) using Dataset 1.
+> <img src="./src/assets/screenshots/createSignalPage.png" width="100%" />
+
+> Researcher iterates: updates the ouputput schema to add a `risk` field.
+> <img src="./src/assets/screenshots/editOutputSchema.png" width="100%" />
+
+> Researcher iterates: v1 → v5 and creates `sig-2` from `Core`.
+> <img src="./src/assets/screenshots/signalWorkflow.png" width="100%" />
+
+> Researcher promotes Signal 4 to Candidate (manager notified & shown in Signals Table).
+> <img src="./src/assets/screenshots/signalsPage.png" width="100%" />
+
+> Manager approves Signal B as Approved and optionally Trading. This updates the signal and adds to its Lineage History.
+> <img src="./src/assets/screenshots/signalLineage.png" width="100%" />
+
+> Another team requests access; researcher can’t grant it → submits share request.
+> <img src="./src/assets/screenshots/singalAccessManagment.png" width="100%" />
+
+> Manager nominates Core as Golden; exec approves. Everyone can now iterate from the Golden version and view its overview metrics.
+> <img src="./src/assets/screenshots/signalPage.png" width="100%" />
+
+> Executives and Manages are notified of all actions through their personalized dashboard
+> <img src="./src/assets/screenshots/mockDashboard.png" width="100%" />
+
+## Technical Implementation
+
+Full Metric Schema interface can be found at `src/signals/signals.ts`. For an API spec, the data APIs needed to fetch this data would only need the `signalId` and at a high level would need to return the following data structure to represent a Signal
+
+```typescript
+export interface ISignal {
+  id: string;
+  version: number;
+  name: string;
+  description: string;
+  createdAt: Date;
+  updatedAt: Date;
+  author: IUser;
+  status: SignalStatus;
+  metrics: SignalMetrics;
+  isGolden: boolean;
+}
+```
+
+Additionally signal history can be done one of two ways. Either append the full Signal lineage to the the signal object shown above, which could potentially result in massive API responses. Or each version of the signal would get it's own record in the DB, this would allow the API to simply fetch all signals with the same `id` and we can add checks to ensure that each verion number is unique and no two signals are identical.
+
+A signal would also need to have it's access persmissions assocaiated with it. As a first pass, access can done simply through Org/Team roles, but there may by a requirement later onto expand this to a more complex persmissions tree as shown in the screenshot below.
+
+## Retrospective
+
+During my initial exploration I found it very imporant to start by mocking out the Signal Workflow Editor so that I could gain a better understanding of how all the inputs and outputs at each step of the signal process tie together. Signal generation can either be extremely simple or infinitely complex, so building a sandbox enviroment that puts the power in the users hands to build these signals as they see fit is imperative. That being said, for the purpose of this design case study I certainly spent too much time making this functional and not enough time mocking out other edge cases and features. There are certainly pros and cons to this.
+
+> Pros: By doing depth first, not breadth, I gained a far greater understand of what signal generation and their resulting values actually means. I had a heavy design inspiration from Apache Nifi. This was a tool we used to use at a previous job where our product was the data platform for an JADC2 entity resolution project. When I was on-site for this project, I saw first hand the impact Data Analysts had when they got their hands dirty and built their own transformers using Nifi. Being able to have full data goverance of the entire workflow builds signficant trust in the users and they system. By more imporantly, when you give the users the ability to peak inside the black box, they are able to start finding issues or exploits or even additional information that was never previously being exposed.
+
+> Cons: I would have liked to explore more User Centric Workflows. Due to my limited availabilty to work on this, I did opt for focusing on the more "global" workflow that all users would share. But I am certain there are a lot of great findings that will come when placing yourself through the lens of a single user. There's a strong possibility some of the design decsions made here heavily favor the researcher, and prevent executives from understanding the workflow at a higher level. I also would have enjoyed putting a little more time into conditional rendering based on user roles. Conceptual that's not a hard topic to implement and/or design, but I would be interested to see what issues will arise when building off of existing signals, and then their permision lists changes.
+
+## Major Future Work Items:
+
+- Add a meaningful Dashboard page that caters to the Executives
+  - The Dashboard could also be User Centric and customizible through user settings. This would be an area I would to get to user testing, understand for each role what are the repetitive/teadious tasks they commonly do and aim to solve for that through a streamlined dashboard experience.
+    - For example the Researcher home would focus more on active work, a team feed that highlights when new signals are being worked on/approved and alerts for when signals error due to schema mismatches. The Mangager Home screen would primarily be used to monitor team productivey and quality. This would include features like team metric snapshots, top signals tables, and an approval queue. And lastly for the executive home it would focus heavily on risk managment, signal health monitors, team comparisions, and an overall org view.
+- Add ability for Manangers/Executes to convert from ranking signals to returning forecasts.
+  - This would the have more data visualization opportunites similar to what I'm currently working on at Acadian. This would include visualizations for expected returns, risk models, & transactions costs. Having cross sectional heatmap visualizations would allow users to not only see "who is better" but also "by how much".
+- Add ability to test signals by triggering predictive simulations. It would the be useful to had side by side comparisions of key signal metrics ran against history data and preditive data to hopefully find trends.
+  - This is an area I would like to ask around and see what other tools are currently being used around the firm for predictive modeling. If a feature like this proves to be significantly valuable, that could heavily influence all future design. Objectives change constantly, it is easy to get pigeonholed into a design that lead to significant tech debt.
+- More work with Signal Status
+  - I mocked out different status states (Draft, Candidate, Approved, Production, Deprecated, Error) which would act as the Signal Lifecyle. I didn't get around to visualizing this anywhere other than the main Signal table. Ideally this would be a Manager and/or Exec specific task to promote signal status. I would like to take more design inspiration from Git and Jira, by treating signals like branches and tickets it would allow "most" users to work in a familiar enviroment.
+- More work on exposing all metrics we are getting from signals. From inital user feedback, the key metric I made to assumption to viusalize was the mean information coefficient. My typescript interfaces found in `src/signals/signals.ts` mock out a lot more potential insights. I personally believe having more data than you are capable of visualizing is a good problem to have. The opposite can be detrimental, because design patterns almost always tend to go in the wrong direction when the full scope of what is possible is not compleletly understood.
+- Properly implment data storage and saving new signals
+  - Editing a signal will bump its version, where as duplicating a signal would be like a `git fork`. Having the ability to either edit or duplicate a selected signal from the Signal Table action menu would be a nice feature as well.
+- Implment more visualzation and understand around data transformations. I would be fun to allow custom transformations as well, possibly written in the users language of choice.
+- Update the query params in to allow for easier data sharing across team members.
+- Add a visual tree hiearchy of the permsisions for each signal
+- Add an optional `parent` or `related` field to signals that show all the connected signals it uses. Ideally you would want to build a fully connection network of signals that let you continuously drill into new signals until your reach your golden signal (unless golden signals can have signals as well, I was quite sure about that. I made the assumption that golden signals were "base" signals used as the building blocks)

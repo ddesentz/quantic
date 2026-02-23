@@ -54,15 +54,15 @@
   --secondary-foreground: #fafafa;
   --muted: #181818;
   --muted-foreground: #9f9fa9;
-  --accent: #de6346;
+  --accent: #052b6a;
   --accent-foreground: #e6dcd0;
   --destructive: #ff6467;
   --border: #0000001a;
   --input: #ffffff26;
   --ring: #71717b;
   --chart-1: #1447e6;
-  --chart-2: #00bc7d;
-  --chart-3: #fe9a00;
+  --chart-2: #fe9a00;
+  --chart-3: #00bc7d;
   --chart-4: #ad46ff;
   --chart-5: #ff2056;
   --sidebar: #18181b;
@@ -99,5 +99,8 @@
   }
   #root {
     @apply bg-background;
+  }
+  .react-flow__attribution {
+    display: none;
   }
 }

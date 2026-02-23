@@ -33,6 +33,8 @@ interface DataTableProps<TData, TValue> {
   initialSort?: SortingState;
   searchProps?: { searchAccessor: string; searchValue: string };
   focusRowId?: string;
+  columnVisibility?: VisibilityState;
+  actionButton?: JSX.Element;
   className?: string;
 }
 
@@ -65,12 +67,14 @@ function VirtualTable<TData, TValue>({
     subComponentRenderer,
     initialSort,
     focusRowId,
+    columnVisibility,
+    actionButton = <></>,
   } = props;
   const [rowSelection, setRowSelection] = React.useState({});
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({});
+  const [_columnVisibility, setColumnVisibility] =
+    React.useState<VisibilityState>(columnVisibility || {});
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
+    [],
   );
   const [sorting, setSorting] = React.useState<SortingState>(initialSort || []);
   const containerRef = React.useRef<HTMLDivElement | null>(null);
@@ -80,7 +84,7 @@ function VirtualTable<TData, TValue>({
     columns,
     state: {
       sorting,
-      columnVisibility,
+      columnVisibility: _columnVisibility,
       rowSelection,
       columnFilters,
     },
@@ -112,7 +116,13 @@ function VirtualTable<TData, TValue>({
       ref={containerRef}
       className="flex max-h-full w-full flex-col space-y-2 h-full"
     >
-      {toolbar || <DataTableToolbar table={table} />}
+      {toolbar || (
+        <DataTableToolbar
+          label={props.id}
+          actionButton={actionButton}
+          table={table}
+        />
+      )}
       <div
         className={`bg-card !m-0 flex h-full w-full flex-1 overflow-hidden rounded-md border border-input shadow-lg`}
       >
@@ -120,7 +130,7 @@ function VirtualTable<TData, TValue>({
           ref={tableRef}
           className={cn(
             !table.getRowModel().rows.length ? "[&>div>div]:h-full" : "",
-            "w-full rounded-md"
+            "w-full rounded-md",
           )}
           totalCount={rows.length}
           data={rows}
@@ -134,7 +144,7 @@ function VirtualTable<TData, TValue>({
                     className="h-full border-separate"
                   />
                 );
-              }
+              },
             ) as any,
             TableBody: React.forwardRef(
               (props, ref: React.ForwardedRef<HTMLTableSectionElement>) => {
@@ -155,7 +165,7 @@ function VirtualTable<TData, TValue>({
                     </TableRow>
                   </TableBody>
                 );
-              }
+              },
             ),
             TableRow: React.forwardRef(
               (props: any, ref: React.ForwardedRef<HTMLTableRowElement>) => {
@@ -179,7 +189,7 @@ function VirtualTable<TData, TValue>({
                         selectionAction && "cursor-pointer",
                         focusRowId &&
                           row.original.id === focusRowId &&
-                          "bg-accent outline-accent-foreground rounded-md outline -outline-offset-2"
+                          "bg-accent outline-accent-foreground rounded-md outline -outline-offset-2",
                       )}
                     />
                     {subComponentRenderer &&
@@ -187,7 +197,7 @@ function VirtualTable<TData, TValue>({
                       subComponentRenderer({ row })}
                   </>
                 );
-              }
+              },
             ) as any,
           }}
           itemContent={(_, row) => (
@@ -227,7 +237,7 @@ function VirtualTable<TData, TValue>({
                         <>
                           {flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                         </>
                       )}

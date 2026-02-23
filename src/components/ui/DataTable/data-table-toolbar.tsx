@@ -1,29 +1,42 @@
 import { type Table } from "@tanstack/react-table";
-import { X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { Input } from "../input";
 import { Button } from "../button";
 import { DataTableViewOptions } from "./data-table-view-options";
+import { useState, type JSX } from "react";
 
 interface DataTableToolbarProps<TData> {
+  label: string;
+  actionButton: JSX.Element;
   table: Table<TData>;
 }
 
 export function DataTableToolbar<TData>({
+  label,
+  actionButton = <></>,
   table,
 }: DataTableToolbarProps<TData>) {
   const isFiltered = table.getState().columnFilters.length > 0;
+  const [searchValue, setSearchValue] = useState<string>("");
 
   return (
     <div className="flex items-center justify-between">
       <div className="flex flex-1 items-center space-x-2">
-        <Input
-          placeholder="Filter tasks..."
-          value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
-          onChange={(event) =>
-            table.getColumn("title")?.setFilterValue(event.target.value)
-          }
-          className="h-8 w-[150px] lg:w-[250px]"
-        />
+        <div className="relative">
+          <Input
+            className="peer w-72 pe-9 ps-9"
+            placeholder={`Search ${label}...`}
+            value={searchValue}
+            onChange={(e) => {
+              e.preventDefault();
+              setSearchValue(e.target.value);
+            }}
+          />
+          <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
+            <Search className="size-4 text-muted-foreground" />
+          </div>
+        </div>
+        {actionButton && actionButton}
         {isFiltered && (
           <Button
             variant="ghost"

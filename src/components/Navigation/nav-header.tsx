@@ -14,7 +14,7 @@ import { Fragment } from "react/jsx-runtime";
 export function NavHeader() {
   const handleBreadCrumbSelect = (index: number) => {
     const splitPath = location.pathname.split("/");
-    const slicedPath = splitPath.slice(0, index + 1);
+    const slicedPath = splitPath.slice(0, index + 2);
     return slicedPath.join("/");
   };
 
