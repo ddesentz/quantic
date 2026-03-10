@@ -13,6 +13,7 @@ export interface ISignal {
   status: SignalStatus;
   metrics: SignalMetrics;
   isGolden: boolean;
+  healthScore: number;
 }
 
 export interface SignalMetrics {
@@ -128,7 +129,7 @@ export const SignalStatus = {
   Error: "Error",
 } as const;
 
-type SignalStatus = (typeof SignalStatus)[keyof typeof SignalStatus];
+export type SignalStatus = (typeof SignalStatus)[keyof typeof SignalStatus];
 
 export const SignalTransformation = {
   ZScore: "Z-Score",
@@ -158,7 +159,7 @@ export interface IOutputSignalJSON {
 const exampleMetric: SignalMetrics = {
   signalId: "sig-1",
   versionNumber: 1,
-  asOfDate: "2026-02-23T00:00:00Z",
+  asOfDate: "2026-03-23T00:00:00Z",
 
   summary: {
     meanIC: {
@@ -178,7 +179,7 @@ const exampleMetric: SignalMetrics = {
   predictiveQuality: {
     icTimeSeries: [
       { date: "2024-04-01", ic: 0.0056, rollingMean: 0.0056 },
-      { date: "2024-04-02", ic: -0.0246, rollingMean: -0.0095 },
+      { date: "2024-04-03", ic: -0.0246, rollingMean: -0.0095 },
       { date: "2024-04-03", ic: -0.0307, rollingMean: -0.0166 },
       { date: "2024-04-04", ic: -0.0381, rollingMean: -0.022 },
       { date: "2024-04-05", ic: -0.0125, rollingMean: -0.0201 },
@@ -208,7 +209,7 @@ const exampleMetric: SignalMetrics = {
       { date: "2024-04-29", ic: 0.0193, rollingMean: 0.0006 },
       { date: "2024-04-30", ic: 0.0349, rollingMean: 0.0032 },
       { date: "2024-05-01", ic: -0.0098, rollingMean: 0.0019 },
-      { date: "2024-05-02", ic: 0.0173, rollingMean: 0.003 },
+      { date: "2024-05-03", ic: 0.0173, rollingMean: 0.003 },
       { date: "2024-05-03", ic: 0.0113, rollingMean: 0.0031 },
       { date: "2024-05-04", ic: 0.0296, rollingMean: 0.0064 },
       { date: "2024-05-05", ic: 0.0346, rollingMean: 0.0102 },
@@ -239,7 +240,7 @@ const exampleMetric: SignalMetrics = {
       { date: "2024-05-30", ic: 0.0234, rollingMean: 0.016 },
       { date: "2024-05-31", ic: -0.0064, rollingMean: 0.0149 },
       { date: "2024-06-01", ic: -0.0067, rollingMean: 0.0139 },
-      { date: "2024-06-02", ic: 0.0472, rollingMean: 0.0185 },
+      { date: "2024-06-03", ic: 0.0472, rollingMean: 0.0185 },
       { date: "2024-06-03", ic: -0.0201, rollingMean: 0.0164 },
       { date: "2024-06-04", ic: 0.0374, rollingMean: 0.0184 },
       { date: "2024-06-05", ic: -0.0255, rollingMean: 0.0158 },
@@ -363,47 +364,77 @@ export const signals = signal<ISignal[]>([
     version: 3,
     name: "Core",
     description: "This is the core signal.",
-    createdAt: new Date("2023-01-01"),
-    updatedAt: new Date("2023-01-01"),
-    author: users.value[3],
+    createdAt: new Date("2026-01-01"),
+    updatedAt: new Date("2026-01-01"),
+    author: users.value[2],
     status: SignalStatus.Draft,
     metrics: exampleMetric,
     isGolden: true,
+    healthScore: 75,
   },
   {
     id: "sig-2",
     version: 2,
-    name: "Signal 2",
+    name: "Signal X",
     description: "This is the second signal.",
-    createdAt: new Date("2023-01-01"),
-    updatedAt: new Date("2023-02-02"),
-    author: users.value[0],
-    status: SignalStatus.Approved,
+    createdAt: new Date("2026-01-01"),
+    updatedAt: new Date("2026-03-03"),
+    author: users.value[2],
+    status: SignalStatus.Draft,
     metrics: exampleMetric,
     isGolden: false,
+    healthScore: 65,
   },
   {
     id: "sig-3",
-    version: 7,
+    version: 3,
     name: "Signal 3",
     description: "This is the third signal.",
-    createdAt: new Date("2023-01-01"),
-    updatedAt: new Date("2023-03-03"),
-    author: users.value[1],
+    createdAt: new Date("2026-01-01"),
+    updatedAt: new Date("2026-02-03"),
+    author: users.value[2],
     status: SignalStatus.Production,
     metrics: exampleMetric,
     isGolden: false,
+    healthScore: 80,
   },
   {
     id: "sig-4",
     version: 1,
     name: "Signal 4",
     description: "This is the fourth signal.",
-    createdAt: new Date("2023-01-01"),
-    updatedAt: new Date("2023-02-04"),
-    author: users.value[2],
+    createdAt: new Date("2026-01-01"),
+    updatedAt: new Date("2026-03-05"),
+    author: users.value[3],
     status: SignalStatus.Candidate,
     metrics: exampleMetric,
     isGolden: false,
+    healthScore: 55,
+  },
+  {
+    id: "sig-5",
+    version: 1,
+    name: "Signal 5",
+    description: "This is the fifth signal.",
+    createdAt: new Date("2026-01-01"),
+    updatedAt: new Date("2026-03-08"),
+    author: users.value[3],
+    status: SignalStatus.Candidate,
+    metrics: exampleMetric,
+    isGolden: false,
+    healthScore: 55,
+  },
+  {
+    id: "sig-6",
+    version: 2,
+    name: "Signal 6",
+    description: "This is the sixth signal.",
+    createdAt: new Date("2026-01-01"),
+    updatedAt: new Date("2026-03-09"),
+    author: users.value[3],
+    status: SignalStatus.Approved,
+    metrics: exampleMetric,
+    isGolden: false,
+    healthScore: 98,
   },
 ]);

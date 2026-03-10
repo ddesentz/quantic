@@ -10,6 +10,7 @@ import { signals, type ISignal } from "@/signals/signals";
 import { Button } from "../ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { cn } from "@/lib/utils";
+import { LIFECYCLES } from "@/lib/data-processing";
 
 export function Signals() {
   const navigate = useNavigate();
@@ -66,10 +67,18 @@ export function Signals() {
         <DataTableColumnHeader column={column} title="Status" />
       ),
       cell: ({ row }) => {
+        const status = row.original.status;
+        const lifecycle = LIFECYCLES.find((l) => l.stage === status);
+
         return (
-          <div className="text-foreground text-xs flex flex-row items-center">
-            {row.original.status}
-          </div>
+          <span
+            className={
+              "inline-flex items-center rounded-full px-3 py-1 text-xs uppercase w-fit"
+            }
+            style={{ backgroundColor: lifecycle?.color + "CC" }}
+          >
+            {status}
+          </span>
         );
       },
       size: 200,

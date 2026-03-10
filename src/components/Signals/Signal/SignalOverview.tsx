@@ -1,16 +1,17 @@
-import { Textarea } from "@/components/ui/textarea";
-import { useMemo } from "react";
-import { useParams } from "react-router-dom";
-import { signals } from "@/signals/signals";
-import { cn } from "@/lib/utils";
-import { formatValue } from "@/lib/data-processing";
-import { TimeSeries } from "@/components/ui/TimeSeries";
+import { LIFECYCLES, formatValue } from "@/lib/data-processing";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+
 import { BarChartHorizontal } from "@/components/ui/BarChart";
+import { Textarea } from "@/components/ui/textarea";
+import { TimeSeries } from "@/components/ui/TimeSeries";
+import { cn } from "@/lib/utils";
+import { signals } from "@/signals/signals";
+import { useMemo } from "react";
+import { useParams } from "react-router-dom";
 
 const versions = [
   {
@@ -35,7 +36,7 @@ export function SignalOverview() {
 
   const signal = useMemo(() => {
     return signals.value.find((s) => s.id === signalId);
-  }, [signals, signalId]);
+  }, [signalId]);
 
   const handleDescriptionChange = (
     e: React.ChangeEvent<HTMLTextAreaElement>,
@@ -102,6 +103,7 @@ export function SignalOverview() {
     regime: item.regimeName,
     ic: item.meanIC.meanIC,
   }));
+  const lifecycle = LIFECYCLES.find((l) => l.stage === signal.status);
 
   return (
     <div className="flex flex-1 flex-col h-full rounded-md border border-input p-4 gap-4 overflow-auto">
@@ -121,6 +123,16 @@ export function SignalOverview() {
               <p>{versions[signal.version - 1].description}</p>
             </TooltipContent>
           </Tooltip>
+          {lifecycle && (
+            <span
+              className={
+                "inline-flex items-center rounded-full px-3 py-1 text-xs  uppercase"
+              }
+              style={{ backgroundColor: lifecycle.color + "CC" }}
+            >
+              {signal.status}
+            </span>
+          )}
         </h2>
         <div className="text-foreground text-xs flex flex-col items-end ml-auto">
           <p>{signal.createdAt.toLocaleDateString()}</p>

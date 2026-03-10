@@ -1,5 +1,3 @@
-import { Separator } from "@/components/ui/separator";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,9 +5,13 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { breadcrumbs } from "@/signals/navigation";
-import { Link } from "react-router-dom";
+
 import { Fragment } from "react/jsx-runtime";
+import { Link } from "react-router-dom";
+import { Notifications } from "./nav-notifications";
+import { Separator } from "@/components/ui/separator";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { breadcrumbs } from "@/signals/navigation";
 
 export function NavHeader() {
   const handleBreadCrumbSelect = (index: number) => {
@@ -20,7 +22,7 @@ export function NavHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-sidebar flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 shadow-md shadow-muted border-b border-sidebar-border">
-      <div className="flex items-center gap-2 px-4">
+      <div className="flex items-center gap-2 px-4 w-full">
         <SidebarTrigger className="-ml-1" />
         <Separator
           orientation="vertical"
@@ -42,6 +44,9 @@ export function NavHeader() {
             ))}
           </BreadcrumbList>
         </Breadcrumb>
+        <div className="ml-auto">
+          <Notifications />
+        </div>
       </div>
     </header>
   );

@@ -126,3 +126,119 @@ During my initial exploration I found it very imporant to start by mocking out t
 - Update the query params in to allow for easier data sharing across team members.
 - Add a visual tree hiearchy of the permsisions for each signal
 - Add an optional `parent` or `related` field to signals that show all the connected signals it uses. Ideally you would want to build a fully connection network of signals that let you continuously drill into new signals until your reach your golden signal (unless golden signals can have signals as well, I was quite sure about that. I made the assumption that golden signals were "base" signals used as the building blocks)
+
+# Round 2 Updates
+
+The focus of the second round of updates was:
+
+- Add the manager view to help managers understand the state of all information sharing related to their team and the health of signals within their team
+- Propose the workflow for signal sharing more formally. At what stage can a researcher's teammates access a signal that the researcher produced? And how is that signal shared with other teams?
+
+### Manager Dashboard
+
+<img src="./src/assets/screenshots/managerDashboard.png" width="100%" />
+
+#### Features
+
+- Status Banner Timeline
+  - Visualizes the number of signals in each stage of a Signal Lifecycle (Mocked numbers)
+- Signal Sharing Metrics
+  - Tracks Intrateam signal sharing (# of time signals are shared between team members)
+  - Tracks External Team outbound and inbound signal sharing (# of signals exposed to other teams and # of external team signals being used by current team)
+  - Each metric also shows the weekly trend
+- Action Required Panel
+  - Quick action menu panel for managers to quickly approve/reject requests they are in charge for. These request types include:
+    - Candidate Approvals
+    - Dataset Access Request
+    - Individual Signal View Access
+    - Ability to Share Signal with External Team
+    - Ability to use an External Team's Signal in Signal Generation
+  - Not Shown
+    - Clicking on Request Item would open a new page that provides a more detailed explaination of the request. Ex: For Candidate Approvals it would like the current Draft Signal with proper view access. Similarly for Dataset or Signal View access it would like to a detailed page and description of why the team member needs access to the resource.
+- Team Signal Activity Monitor
+  - Table View of all Team Signals grouped by team memebers
+  - Shows which signals are currenlty being worked up and recently updated by team members
+  - Shows the current state of each signal
+  - Shows the overall health score for each Signal
+
+# Health Score
+
+<img src="./src/assets/screenshots/healthScoreTooltip.png" width="100%" />
+
+The Health Score is a calculated weighted value by the 4 main pillars of a Signal. This value gives the Manager a quick understanding of general health of Signal and allows them to take action when health scores break certain thresholds.
+
+## Predictive Stability (35%)
+
+```
+Rolling IC stability
+IC t-stat
+% positive periods
+IC drift
+```
+
+Example sub-score:
+
+```
+PredictiveScore = f(tStat, rollingICVol, percentPositive)
+```
+
+## Data Integrity (25%)
+
+```
+Coverage ratio
+Coverage stability
+Dataset freshness
+PIT compliance
+```
+
+## Implementation Quality (25%)
+
+```
+Turnover level
+Net vs gross Sharpe
+Capacity
+Liquidity concentration
+```
+
+## Operational Reliability (15%)
+
+```
+Run success rate
+Dependency stability
+Recent failures
+Version drift
+```
+
+# Signal Sharing
+
+Signal Sharing is directly both the status of the Signal and the Role of user. The default Signal Sharing Life Cycle can be defined as the following
+
+## Draft
+
+Draft Signals are Private to Author by Default. Manually add team members to collaborate.
+
+## Candidate
+
+Candidate Signals are viewable by all team members and ready for review.
+
+## Approved
+
+Approved Signals are ready for production and can be used in research and analysis. Manually allow sharing with other teams or the entire organization.
+
+## Production
+
+Production Signals are actively used and visible to all teams within the organization. Manually request access to use external team signals in your research and analysis.
+
+<i>This information is shared with the users on the Signal Access Tab.</i><br>
+<b>Note that each status has a different number of members which highlights the status differing levels of availibility</b>
+
+<img src="./src/assets/screenshots/draftStatus.png" width="100%" />
+<img src="./src/assets/screenshots/candidateStatus.png" width="100%" />
+<img src="./src/assets/screenshots/approvedStatus.png" width="100%" />
+<img src="./src/assets/screenshots/productionStatus.png" width="100%" />
+
+When a user does not have access to a signal they will be presented with the following screen
+<img src="./src/assets/screenshots/noAccess.png" width="100%" />
+
+When a team member is manually added view access to a signal they will receive a notification of this action. Similarly all Managers would recieve this notification as they need to be aware of all signal sharing. All external team signal sharing would also be given notifications to the Managers to allow access.
+<img src="./src/assets/screenshots/notification.png" width="100%" />

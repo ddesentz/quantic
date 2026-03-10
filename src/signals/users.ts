@@ -1,5 +1,5 @@
-import { signal } from "@preact/signals-react";
 import Avatar from "@/assets/WalleyeLogoIcon.svg";
+import { signal } from "@preact/signals-react";
 
 export const UserRoles = {
   Researcher: "Researcher",
@@ -48,4 +48,4 @@ export const users = signal<IUser[]>([
   },
 ]);
 
-export const currentUser = signal<IUser>(users.value[0]);
+export const currentUser = signal<IUser>(users.value[1]);

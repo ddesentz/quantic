@@ -1,12 +1,13 @@
-import { AppSidebar } from "@/components/Navigation/app-sidebar";
+import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { Routes, Route, BrowserRouter, Outlet } from "react-router-dom";
-import { NavHeader } from "./components/Navigation/nav-header";
-import { TooltipProvider } from "./components/ui/tooltip";
-import { Signals } from "./components/Signals/Signals";
-import { Signal } from "./components/Signals/Signal/Signal";
+
+import { AppSidebar } from "@/components/Navigation/app-sidebar";
 import { CreateSignal } from "./components/Signals/CreateSignal";
 import { Dashboard } from "./components/Dashboard/Dashboard";
+import { NavHeader } from "./components/Navigation/nav-header";
+import { Signal } from "./components/Signals/Signal/Signal";
+import { Signals } from "./components/Signals/Signals";
+import { TooltipProvider } from "./components/ui/tooltip";
 
 function Layout() {
   return (
@@ -20,7 +21,7 @@ function Layout() {
         <SidebarInset>
           <div className="bg-background flex flex-1 flex-col">
             <NavHeader />
-            <div className="bg-sidebar flex flex-1 m-4 rounded-2xl p-6 max-h-[calc(100svh-96px)]">
+            <div className="bg-sidebar flex flex-1 flex-col m-4 rounded-2xl p-6 max-h-[calc(100svh-96px)] overflow-hidden">
               <Outlet />
             </div>
           </div>
